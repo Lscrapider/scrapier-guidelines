@@ -90,3 +90,20 @@ expected observation. For a migration, include the behavior to preserve and how 
 For behavior verified across modules, link to the corresponding check under Integration and
 acceptance.>
 ```
+
+### Backend steps when applicable
+
+Keep the short form above for routine edits. Where a step designs or materially changes storage,
+collection or a scheduled job, use the matching entries below and the [backend Brief guide](backend-brief.md).
+Place the design beside its owning step and the replay under Verification.
+
+```markdown
+- **Table `<name>`** <Row meaning, columns and types, keys, constraints and indexes for the
+  planned writes and reads. Migration and default data on first run and rerun.>
+- **Source <operation>** <Request and labeled wire response. Map payload fields through
+  validation to their destinations. Give error outcomes and any remaining live check.>
+- **Entry `<file and symbol>`** <Ordered calls with typed inputs and results. Show the
+  branches that determine the outcome in pseudocode or steps.>
+- **Local replay** <Startup and run commands, sample input and starting state. Give the
+  action and the expected observation for each path being checked.>
+```

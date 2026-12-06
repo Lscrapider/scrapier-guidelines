@@ -39,9 +39,10 @@ For each shared interface, identify the producer and its consumers. Link both si
 existing type or schema that defines it, or define it once in the plan. For a direct call
 across assignments, give the callable name, parameter names and types, and return type.
 For APIs and messages, specify the names, types and nesting of the fields exchanged on the
-wire. This definition governs both implementations. Each module chooses its internal
-representation. Include relevant units, transformations and error behavior. For persisted
-or versioned data, establish which source governs later reads and updates.
+wire. This definition governs both implementations. Specify module-local representations that
+determine stored data or observable behavior in the owning assignment. Include relevant units,
+transformations and error behavior. For persisted or versioned data, establish which source
+governs later reads and updates.
 
 Distinguish observed behavior, accepted decisions and proposals. A material unresolved choice needs
 a concrete proposal, its effects, affected work and evidence needed to decide or release it. Include
@@ -104,6 +105,10 @@ Use project-relative source paths and resolve document links from the file conta
   Put the module's concrete targets, implementation details and ordered steps here. A repeated edit
   can share one procedure with a complete target list. One implementer should be able to deliver
   the whole Brief from it.
+- When an assignment introduces a database, table, collector or scheduled job, or materially
+  changes its storage, source mapping, query semantics or execution policy, use the applicable
+  parts of the [backend Brief guide](references/backend-brief.md) in the owning Brief or single-plan step.
+  Keep the short form for a small edit that reuses these behaviors as defined.
 - Give each assignment the checks that establish its own delivery. Define each check of joint
   behavior once in the plan's integration or acceptance section, with the participating
   outputs, required environment and expected result. Contributing assignments link to it.
@@ -122,6 +127,18 @@ whether the field is required and when the receiver applies its value. Verify th
 against the existing sending and receiving code where available. Resolve missing inputs and
 conflicting uses in the draft so both sides can implement from the same definition. If an
 interface depends on a business decision from the user, obtain it before finalizing it.
+
+For each assignment covered by the backend Brief guide, check the design against each
+applicable section. Walk through its [local acceptance case](references/backend-brief.md#local-acceptance)
+using only the assignment and its linked definitions. Trace the sample input through the
+named calls and compare each intermediate result and the final outcome with the stated
+expectations. Repeat for material failure or concurrency branches through recovery.
+
+If the implementer still has to decide how a key behavior works or what would prove it correct,
+record the affected step, missing decision and observable consequence as a plan gap.
+Resolve it in the draft and repeat the check before handing off that work. If a decision
+requires the user, return the proposal and affected work as pending. Keep on-site verification
+with the activity that needs it.
 
 Check that the assignments cover every requested outcome and that their dependencies and
 completion criteria are usable. Identify any missing prerequisite for the affected assignment.

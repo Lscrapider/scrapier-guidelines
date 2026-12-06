@@ -18,7 +18,8 @@ requirements, contracts and acceptance criteria that the reviewers need.>
 **Role** `scrapider-code-reviewer`
 
 <Which end-to-end behavior must work, which existing behavior must be preserved, and where an
-integration failure would be visible. Include relevant failure or migration cases.>
+integration failure would be visible. Include relevant failure or migration cases. Link the
+plan's inputs and expected results for those checks.>
 
 ## Standards review
 
