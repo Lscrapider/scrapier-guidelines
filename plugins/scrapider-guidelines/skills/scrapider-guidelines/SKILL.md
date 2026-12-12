@@ -54,8 +54,10 @@ blocker is reported; an attempted edit or a passing unrelated check does not est
 
 ### Implement or Refactor
 
-- Before adding a check or abstraction, decide whether current requirements and the applicable routed
-  rules justify it.
+- Introduce an abstraction only when current requirements give it a distinct responsibility.
+- Validate only necessary conditions once at platform entry. Reuse those guarantees throughout
+  internal calls and transfers, including across services and languages. Follow
+  [Validation and Boundaries](references/shared/validation-and-boundaries.md) when inputs or guarantees change.
 - Refactor only when requested or needed for the change. Identify a concrete improvement before
   editing; a refactoring request can finish with no code changes when the current implementation
   already satisfies it. Compare the relevant behavior before and after, and verify meaningful
@@ -106,7 +108,7 @@ unchanged material.
 | Category | When to load | Reference |
 | --- | --- | --- |
 | Code design and changes | All code and build/runtime configuration implementation, refactoring, debugging, and review; covers scope, contracts, reuse, responsibilities, and replacement | [Code Design and Changes](references/shared/code-design-and-changes.md) |
-| Validation and errors | Input contracts, validation, defensive branches, or exceptions, including ordinary HTTP/MQ implementation and decisions about internal checks | [Validation and Boundaries](references/shared/validation-and-boundaries.md) |
+| Validation and errors | Input contracts, validation, defensive branches, exceptions, HTTP/MQ handling and internal data transfers, including cross-language consumers | [Validation and Boundaries](references/shared/validation-and-boundaries.md) |
 | Standards review | An explicit review request, or changes affecting other modules, public/business contracts, data, integrations, concurrency, deployment, or coordinated behavior across files; the reference defines triggers, exclusions, and dispatch | [Standards Review](references/shared/standards-review.md) |
 | Git operations | Before any Git state mutation, including staging, committing, branching, or pushing; the reference defines authorization and commit format | [Git Operations and Commits](references/shared/git-commits.md) |
 | Inspection script library | Standards review of Java changes or maintenance of the bundled checker. | [Inspection Scripts](references/shared/inspection-scripts.md) |

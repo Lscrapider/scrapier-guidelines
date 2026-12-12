@@ -25,12 +25,12 @@ Use the pair with one authoritative `PLAN.md` for the change.
   - **Boundary** It prepares `PLAN.md`, one Brief per module in modular plans, and task-specific
     review assignments when required. Confirmation freezes the plan.
 
-- **`scrapider-execute-plan`** — Execute or resume a Scrapider plan.
-  - **Scenario** Use it to execute or resume a Scrapider plan in a session that supports and
+- **`scrapider-execute-plan`** — Execute or resume a confirmed Scrapider plan.
+  - **Scenario** Use it after confirmation in a session that supports and
     authorizes subagent delegation.
-  - **Boundary** The primary agent dispatches each whole Brief from the total plan. Implementers
-    return results directly. After all Briefs are implemented and integrated, the primary agent
-    uses `REVIEW.md` to dispatch functional and standards review.
+  - **Boundary** The primary agent assigns step IDs or whole Briefs from `PLAN.md`. Implementers
+    return results directly. After integration, modular plans require both functional and
+    standards review. Single plans use the assigned and otherwise applicable reviews.
 
 ### Cross-session evidence with one task plan
 

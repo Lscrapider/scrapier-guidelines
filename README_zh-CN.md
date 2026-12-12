@@ -12,7 +12,7 @@
 
 - 从理解问题、实现或调试，到验证行为、报告依据的编码流程。
 - 关于改动范围、业务契约、能力复用、职责边界和重构的通用规则。
-- 依据真实调用路径、已有保证和业务需求确定校验与异常处理的规则。
+- 外部输入在进入平台时只做一次必要校验。平台内部的方法调用、存储读写和跨语言传递沿用已有保证。数据发生变化时，只处理受影响的约束。
 - 面向 Spring Boot、Python、Android Kotlin 与 Jetpack Compose 的按需规范。
 - 按影响范围触发的规范审查，以及独立的 Git 操作规范。
 - 只创建或修改目标 `AGENTS.md` 的编写引导，包含可选 MCP / Skill / 插件组合与协作分工推荐。
@@ -64,7 +64,7 @@ AGENTS.md 编写流程只修改指定的说明文件，保留项目惯例，不�
 ### 多 Agent 执行计划
 
 - 用 `$scrapider-write-plan` [编写计划](plugins/scrapider-guidelines/skills/scrapider-write-plan/SKILL.md)。简单明确的改动走常规流程。需要落盘交接时，在目标项目根目录的 `.scrapider/plan/YYYY-MM-DD-<feature-name>/` 写单份 `PLAN.md` 或模块化计划。模块化计划给每个模块一个固定 ID，并将完整实施步骤写在一份 `briefs/<brief-name>.md` 中。计划确认后冻结。
-- 用 `$scrapider-execute-plan` [执行计划](plugins/scrapider-guidelines/skills/scrapider-execute-plan/SKILL.md)，并指定计划路径。调用方设置并发数，并决定单文件计划的步骤分组。主 Agent 从 `PLAN.md` 派发已具备开工条件的 Brief，每份由一个子 Agent 完成，并在对话里直接回复交付内容和检查结果。全部 Brief 实施并集成后，主 Agent 才按 `REVIEW.md` 派发功能审查和规范审查。
+- 用 `$scrapider-execute-plan` [执行或恢复已确认的计划](plugins/scrapider-guidelines/skills/scrapider-execute-plan/SKILL.md)，并指定计划路径。调用方设置并发数，并决定单文档计划的步骤分组。主 Agent 从 `PLAN.md` 派发步骤或完整的 Brief，实施者直接回复交付内容和检查结果。全部实施并集成后，模块化计划按 `REVIEW.md` 开展功能审查和规范审查，单文档计划执行已安排的审查并补齐实际改动触发的审查。
 
 两项 Skill 都要求当前会话可用子 Agent，且任务允许委派。
 

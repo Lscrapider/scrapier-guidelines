@@ -13,9 +13,9 @@ Use `listener` for inbound messages and `publisher` for outbound messages.
 ### Listener
 
 - Receive messages, own message annotations or subscription configuration, and deserialize payloads
-  in `listener`. Add only necessary checks not already provided by deserialization or an established
-  guarantee, following [Validation and Boundaries](../shared/validation-and-boundaries.md).
-  Being a message consumer does not require a handwritten validation block.
+  in `listener`. For internal messages, use the producer's established guarantees. For messages
+  entering the platform from an external producer, apply
+  [Validation and Boundaries](../shared/validation-and-boundaries.md#validate-once-at-platform-entry).
 - Deserialize into or map to the typed input the service consumes. Reuse an existing `domain.dto`
   type when it expresses that contract; do not create a second identical type solely for the listener.
 - Keep business orchestration, persistence logic, and VO assembly out of listeners.

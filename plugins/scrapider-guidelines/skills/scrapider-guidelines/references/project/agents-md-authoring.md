@@ -27,10 +27,10 @@ When creating or restructuring entries for confirmed capabilities, read the matc
 [scenario examples](examples/capability-entries.md) and apply
 [Capability Entry Format](#capability-entry-format). Reuse confirmed choices without reopening recommendation.
 
-Every result needs a Skill / Tool responsibilities section, using the target language and an
-equivalent existing heading when present. This is the required section, not the start of a fixed
-document skeleton. Include collaboration only after the author has selected it; derive other sections
-from actual project content and author choices.
+When the task covers an adopted capability, describe its responsibilities in the target language
+under the existing equivalent heading or a new Skill / Tool section. Omit a new section when
+there is no capability to describe. For a focused edit, preserve unrelated sections as they are.
+Include collaboration only after the author has selected it.
 
 ## Establish the Purpose
 
@@ -162,10 +162,9 @@ to these responsibilities without duplicating them.
 ## Select Content and Integrate It
 
 Use the dimensions below to find relevant project evidence, not as required sections or a checklist
-to fill. Preserve equivalent existing descriptions, references, and headings. Beyond the required
-Skill / Tool responsibilities section, add a section only when actual project content or an author
-choice calls for it. Ask the author when a missing decision changes workflow, dependencies, or
-business behavior.
+to fill. Preserve equivalent existing descriptions, references, and headings. Add a section only
+when project evidence or an author choice calls for it. Ask the author when a missing decision
+changes workflow, dependencies, or business behavior.
 
 | Dimension | Useful lasting content |
 | --- | --- |
@@ -266,8 +265,8 @@ before claiming registration and preserve the selected plugin feature scope. For
 account for every category in the requested area and every confirmed choice.
 For combined scenarios, check that each selected capability retains its use conditions and distinct
 responsibility; the selected design pair shares one entry. Remove routine defaults and duplicate
-identifiers, including ordinary host operations attached to a tool's name or boundary. Confirm the
-Skill / Tool responsibilities section is present. Check every other section against project evidence
+identifiers, including ordinary host operations attached to a tool's name or boundary. Confirm that
+each in-scope capability has a clear responsibility. Check each section against project evidence
 or an author choice, and require a confirmed collaboration choice before emitting its section.
 Use the compact role table for selected collaboration; do not move roles into tool entries.
 Keep built-in standards-review rules with the skill, without adding duplicate triggers or an

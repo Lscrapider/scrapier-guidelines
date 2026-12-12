@@ -1,8 +1,12 @@
 # Review Assignments
 
-Prepare `REVIEW.md` beside the plan. Include both role assignments for a modular plan and the
-applicable assignments for a single plan. Write the shared scope and each role's questions so
-they can be sent directly to the reviewer. Dispatch is covered by
+Prepare `REVIEW.md` beside the plan. Include both roles for a modular plan. For a single plan,
+keep only the roles required by the request, project rules or
+[standards review criteria](../../scrapider-guidelines/references/shared/standards-review.md#applicability--primary-agent).
+A standards trigger alone calls for the standards reviewer. End-to-end verification belongs
+in the plan even when no functional reviewer is assigned.
+
+Write the shared scope and each role's questions for direct dispatch. See
 [plan execution](../../scrapider-execute-plan/SKILL.md).
 
 ```markdown

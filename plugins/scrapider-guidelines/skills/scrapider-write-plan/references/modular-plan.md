@@ -55,8 +55,9 @@ data ownership and cross-module guarantees where relevant.>
 
 ## Integration and acceptance
 
-<Which outputs must work together, where they are consumed, and what combined check demonstrates
-the requested behavior. Include any environment or activation prerequisite with the check it affects.>
+<Which outputs must work together, where they are consumed and what combined check demonstrates
+the requested behavior. If versions can overlap, state the safe activation order or joint
+delivery requirement. Put each environment prerequisite with the check it affects.>
 
 [Review assignments](REVIEW.md)
 ```
@@ -100,8 +101,8 @@ Place the design beside its owning step and the replay under Verification.
 ```markdown
 - **Table `<name>`** <Row meaning, columns and types, keys, constraints and indexes for the
   planned writes and reads. Migration and default data on first run and rerun.>
-- **Source <operation>** <Request and labeled wire response. Map payload fields through
-  validation to their destinations. Give error outcomes and any remaining live check.>
+- **Source <operation>** <Request and labeled wire response. Map consumed fields to their
+  destinations. Name necessary entry checks, error outcomes and any remaining live check.>
 - **Entry `<file and symbol>`** <Ordered calls with typed inputs and results. Show the
   branches that determine the outcome in pseudocode or steps.>
 - **Local replay** <Startup and run commands, sample input and starting state. Give the

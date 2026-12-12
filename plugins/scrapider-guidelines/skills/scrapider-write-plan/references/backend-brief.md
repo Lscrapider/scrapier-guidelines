@@ -23,9 +23,10 @@ For each source, give its location, request method, parameters, required authent
 success condition. Include a small redacted response in the format the parser consumes.
 Sources using the same contract can share an example when their differences are explicit.
 
-Map each consumed field from its payload path through validation and conversion to its
-destination. Include units and time semantics where they affect the result. Specify how
-incomplete or invalid responses and request failures affect that source.
+Map consumed fields from their payload paths to their destinations, including conversions,
+units and time semantics that affect the result. Identify required checks at the source's
+platform entry and reuse guarantees from internal producers. Specify how incomplete or invalid
+responses and request failures affect that source.
 
 Identify what was observed and where, what a versioned upstream definition establishes, and
 what the plan proposes. Label constructed examples as synthetic, including examples derived

@@ -321,14 +321,21 @@ function resolveType(rawType, imports, pkg, infos) {
   return importResolution(cleaned, imports, pkg, infos);
 }
 
-function isExcludedType(rawType, excludedTypes, imports, pkg, infos) {
-  if (excludedTypes.has(rawType)) return true;
-  const resolved = resolveType(rawType, imports, pkg, infos);
+function injectionTypeName(declaration) {
+  const type = directTypeNode(declaration);
+  return text(kind(type) === "generic_type" ? directTypeNode(type) : type).trim();
+}
+
+function isExcludedType(declaration, excludedTypes, imports, pkg, infos) {
+  const name = injectionTypeName(declaration);
+  if (excludedTypes.has(name) || excludedTypes.has(typeText(declaration))) return true;
+  const resolved = resolveType(name, imports, pkg, infos);
   return resolved.fqn != null && excludedTypes.has(resolved.fqn);
 }
 
-function isDatabaseType(rawType, includeManage) {
-  return rawType.endsWith("Mapper") || (includeManage && rawType.endsWith("Manage"));
+function isDatabaseType(declaration, includeManage) {
+  const name = injectionTypeName(declaration);
+  return name.endsWith("Mapper") || (includeManage && name.endsWith("Manage"));
 }
 
 function isStaticField(fieldDeclaration) {
@@ -717,11 +724,11 @@ function reportJ9(ctx, call, parts, infos) {
 function potentialDatabaseMembers(classNode, includeManage) {
   const body = classBody(classNode);
   const fields = directChildren(body, "field_declaration");
-  const fieldCandidates = fields.filter((field) => isDatabaseType(typeText(field), includeManage));
+  const fieldCandidates = fields.filter((field) => isDatabaseType(field, includeManage));
   const constructorCandidates = directChildren(body, "constructor_declaration")
     .flatMap((constructor) => namedChildren(directChild(constructor, "formal_parameters")))
     .filter((parameter) => ["formal_parameter", "spread_parameter"].includes(kind(parameter)) &&
-      isDatabaseType(typeText(parameter), includeManage));
+      isDatabaseType(parameter, includeManage));
   return { fieldCandidates, constructorCandidates };
 }
 
@@ -748,11 +755,11 @@ function inspectJ1J9(ctx) {
     }
     if (state.status !== "match") continue;
     for (const field of members.fieldCandidates) {
-      if (isExcludedType(typeText(field), excludedTypes, imports, pkg, infos)) continue;
+      if (isExcludedType(field, excludedTypes, imports, pkg, infos)) continue;
       ctx.issue("J1", field, `Controller injects ${typeText(field)}`);
     }
     for (const parameter of members.constructorCandidates) {
-      if (isExcludedType(typeText(parameter), excludedTypes, imports, pkg, infos)) continue;
+      if (isExcludedType(parameter, excludedTypes, imports, pkg, infos)) continue;
       ctx.issue("J1", parameter, `Controller injects ${typeText(parameter)}`);
     }
   }
@@ -763,7 +770,7 @@ function inspectJ1J9(ctx) {
     for (const classNode of classNodes(root)) {
       const body = classBody(classNode);
       const mapperFields = directChildren(body, "field_declaration")
-        .filter((field) => isDatabaseType(typeText(field), false));
+        .filter((field) => isDatabaseType(field, false));
       if (!mapperFields.length) continue;
       const name = nodeName(classNode);
       const serviceByName = name.endsWith("ServiceImpl") ||
@@ -775,7 +782,7 @@ function inspectJ1J9(ctx) {
       }
       if (!serviceByName && serviceAnnotation.status !== "match") continue;
       for (const field of mapperFields) {
-        if (isExcludedType(typeText(field), excludedTypes, imports, pkg, infos)) continue;
+        if (isExcludedType(field, excludedTypes, imports, pkg, infos)) continue;
         ctx.issue("J2", field, `Service injects ${typeText(field)} directly`);
       }
     }

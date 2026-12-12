@@ -1,20 +1,18 @@
 ---
 name: scrapider-write-plan
-description: Requires an enabled, authorized subagent mode. Use to prepare or refine a draft Scrapider plan when a coding change needs a durable handoff to implementation subagents.
+description: Draft or refine a Scrapider PLAN.md for a coding change that needs a durable handoff to implementers. Requires enabled, authorized subagents.
 ---
 
 # Write a Scrapider Execution Plan
 
 Write `PLAN.md` so the primary agent can dispatch the full scope from it. **Settle interfaces
-between assignments before presenting the plan for confirmation.** In a modular plan, choose
-Brief boundaries so implementers can work in parallel using available inputs or agreed interfaces.
-Give each module one Brief with all the steps its implementer needs to deliver it.
+between assignments before presenting the plan for confirmation.** For a planning-only
+request, deliver the draft and leave implementation to the execution phase.
 
-**The confirmed plan and its companion documents are read-only inputs except when the primary
-agent corrects a step or implementation detail that project facts prove wrong.** Within the
-agreed scope, contracts and acceptance criteria, the primary agent replaces only the incorrect
-part in place with the correct wording.
-[Plan execution](../scrapider-execute-plan/SKILL.md) governs that correction, dispatch and review.
+Confirmation freezes the plan and its companion documents. Only the primary agent may replace
+an implementation instruction that project facts prove wrong, in place and within the agreed
+scope, contracts and acceptance criteria. Follow
+[plan execution](../scrapider-execute-plan/SKILL.md) for corrections and dispatch.
 
 ## Derive the change from behavior
 
@@ -28,12 +26,18 @@ the operation that decides the result and its downstream effects. Plan the neces
 together, accounting for existing data and changes other callers can make before or during the
 operation. Choose an approach that fits the caller and module boundaries and the request's constraints.
 
-Trace intended success and the material refusals the behavior requires. Use the actual input shape and
-satisfy unrelated prerequisites so a refusal reaches the decisive guard. Identify the observable
-rejection and the effects that the guard prevents. A sampled new capability should have a case that
-distinguishes it from the previous behavior. Use the same inputs and expected observations when
-defining the checks that exercise these paths. Account for other required outcomes, including
-failure, recovery or compatibility cases, in the assignments and acceptance criteria.
+Trace representative success and rejection cases. For changed behavior, compare the same
+input before and after the change. Name the observable difference, which may be a rejection.
+Cases with the same result demonstrate preservation. For each material rejection, satisfy
+unrelated prerequisites so the request reaches the deciding guard and identify the effects
+it prevents. Reuse the actual input shape and expected results in verification. Include required
+failure, recovery and compatibility cases.
+
+When input handling is in scope, follow [Validation and Boundaries](../scrapider-guidelines/references/shared/validation-and-boundaries.md#validate-once-at-platform-entry).
+Assign necessary checks once at platform entry. In a shared contract, name the guarantees
+internal consumers inherit. Exercise rejected input at the entry that owns the decision
+and follow accepted input through the consuming path. A change of language or transport alone
+adds no validation step.
 
 For each shared interface, identify the producer and its consumers. Link both sides to the
 existing type or schema that defines it, or define it once in the plan. For a direct call
@@ -55,12 +59,19 @@ Distinguish observed results from source-derived expectations.
 
 ## Derive assignments and deliveries
 
-Group the required edits into assignments and name what each provides and who uses it. Define
-deliveries by what can become usable together in the intended checkout. For a changed interface,
-data shape or protocol, trace the producer and the existing consumers present at each proposed
-handoff. Put changes that must land together in the same delivery, even when they have separate
-file owners or Briefs. Each delivery must support the consumers active at that point in the
-intended checkout or rollout. Place the combined check after the edits it depends on.
+Assign an edit only for a requested change or an evidenced gap in current behavior. Cover
+unchanged callers and consumers in verification. If a component is unavailable, name the
+evidence needed and the decision or check it affects. Keep implementation work conditional
+when the need for that edit is unknown.
+
+Name what each assignment provides and who uses it. Group changes that must land together
+in one delivery, even when separate owners can implement them in parallel.
+
+For a changed interface, distinguish when work can start from when the new behavior can be
+enabled. If versions or queued data can overlap, trace the combinations that can occur at
+each handoff. Check the result a consumer produces even when it accepts the payload. Where an
+older consumer would ignore a new instruction, specify what must be ready before producers
+start sending it. Keep the combined check with the outputs it exercises.
 
 Name the inputs each activity actually needs and link their sources. An input may come from an
 existing fact, an agreed contract, a specific planned output or an external condition. Derive the order
@@ -77,14 +88,15 @@ is the destination of its contributions. Order conflicting writes where needed.
 
 | Work | Artifact |
 | --- | --- |
-| Clear, local work with an evident edit and check | Direct work with plan files only when a durable handoff is requested |
-| Work needing researched decisions, ordered implementation or a durable handoff that fits one document | `PLAN.md` using the [single plan template](references/single-plan.md) |
+| Clear local work with an evident edit and check, no handoff requested | Use the ordinary workflow without creating plan files. |
+| A requested handoff, researched decisions or ordered work that fits one document, including sequential changes across modules | `PLAN.md` using the [single plan template](references/single-plan.md) |
 | Module assignments that can advance in parallel and need coordinated delivery | Total `PLAN.md`, one `briefs/<brief-name>.md` per module and sibling `REVIEW.md`. Use the [modular templates](references/modular-plan.md) and [review template](references/review-plan.md). |
 
 Use `.scrapider/plan/YYYY-MM-DD-<feature-name>/` at the project root for new plans, with the caller's
-local creation date and a lowercase hyphenated name. Refine existing drafts in their current directory.
-For a single plan, use the [review template](references/review-plan.md) for a sibling `REVIEW.md`
-when the request, project rules or
+local creation date and a lowercase hyphenated name. Refine existing drafts in their current
+directory, preserving IDs for unchanged assignments and updating affected links.
+For a single plan, use the [review template](references/review-plan.md) to create `REVIEW.md`
+beside `PLAN.md` and link it from the plan when the request, project rules or
 [standards review criteria](../scrapider-guidelines/references/shared/standards-review.md#applicability--primary-agent)
 call for review.
 
@@ -109,9 +121,10 @@ Use project-relative source paths and resolve document links from the file conta
   changes its storage, source mapping, query semantics or execution policy, use the applicable
   parts of the [backend Brief guide](references/backend-brief.md) in the owning Brief or single-plan step.
   Keep the short form for a small edit that reuses these behaviors as defined.
-- Give each assignment the checks that establish its own delivery. Define each check of joint
-  behavior once in the plan's integration or acceptance section, with the participating
-  outputs, required environment and expected result. Contributing assignments link to it.
+- Give each assignment the checks that establish its own delivery. Define each combined check
+  once under integration or acceptance, with the participating outputs, required environment
+  and expected result. Link to it from contributing assignments. Keep environment-dependent
+  verification there unless it needs an independently assigned deliverable.
   Reuse existing checks that exercise the behavior and follow project rules and user
   authorization for verification.
 - Give reviewers the scope, requirements and questions specific to this change in `REVIEW.md` when
@@ -121,10 +134,10 @@ Use project-relative source paths and resolve document links from the file conta
 
 Before confirmation, follow each shared interface through the implementation steps on both
 sides. Match the arguments the caller will pass to the signature the provider will implement.
-For APIs and messages, trace each field from the value the producer can supply at send time
-to its location in the shared payload and its use by the consumer. Establish the wire type,
-whether the field is required and when the receiver applies its value. Verify these details
-against the existing sending and receiving code where available. Resolve missing inputs and
+For a changed API or message, use the same representative payload on both sides. Trace each
+affected field from the value available at send time to its wire path and its use by the
+consumer. Check its wire type, whether it is required and when the receiver applies it.
+Verify these details against existing senders and receivers. Resolve missing inputs and
 conflicting uses in the draft so both sides can implement from the same definition. If an
 interface depends on a business decision from the user, obtain it before finalizing it.
 
@@ -140,8 +153,9 @@ Resolve it in the draft and repeat the check before handing off that work. If a 
 requires the user, return the proposal and affected work as pending. Keep on-site verification
 with the activity that needs it.
 
-Check that the assignments cover every requested outcome and that their dependencies and
-completion criteria are usable. Identify any missing prerequisite for the affected assignment.
+Check that every requested outcome has an owner and observable evidence. Confirm the first
+assignments can start with available inputs. Verify local links and anchors from each document,
+including Briefs and `REVIEW.md`, against the files that will be available at handoff.
 
 When the draft's complexity or uncertainty warrants independent assessment, use the
 [`scrapider-solution-expert`](../../agents/scrapider-solution-expert.md) subagent. Resolve confirmed
@@ -163,10 +177,9 @@ Address the new primary agent directly and use the actual plan and conversation.
    assignment. The implementer reads the Brief and applicable module guides. The primary agent
    consults a Brief when a particular dispatch decision needs it. In single mode, direct the
    primary agent to assign the plan's step IDs using any grouping the caller supplied.
-3. **Choose what to carry over.** Refer to a section of the project or plan only when it helps
-   the recipient start. Carry over a fact from the planning conversation only if it changes
-   execution and the new session cannot recover it from those sources. Preserve the scope of
-   the user's permissions and limits and identify any user edits that need protection.
+3. **Carry over missing context.** Preserve agreed concurrency limits, step grouping,
+   permissions and edits to protect. Include other planning facts only when they affect
+   execution and the new session cannot recover them from the project or plan.
 4. **Specify the delivery.** Include combined checks when the plan defines them, at their
    planned integration point. Include final review when required, after the full implementation
    is integrated. Ask for a direct reply with delivered and outstanding functionality, actual

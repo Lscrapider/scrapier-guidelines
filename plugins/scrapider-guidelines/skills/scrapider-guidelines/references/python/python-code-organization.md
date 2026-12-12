@@ -22,6 +22,8 @@ was not mentioned in the request.
 
 ## Core Rules
 
+- For worker inputs and service calls, follow [Validation and Boundaries](../shared/validation-and-boundaries.md#validate-once-at-platform-entry).
+  Decode accepted platform data directly. Reuse upstream guarantees even when the producer runs in another language.
 - Inspect the existing Python project structure before adding files.
 - Do not place many unrelated `.py` files in the same directory.
 - Group code by business domain, capability, lifecycle stage, runtime role, or domain responsibility.

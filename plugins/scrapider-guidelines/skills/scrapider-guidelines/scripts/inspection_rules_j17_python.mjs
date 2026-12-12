@@ -97,10 +97,16 @@ function moduleMapSetting(settings) {
 }
 
 function tierForFile(pkg, moduleName, moduleMap) {
+  let match;
+  let longest = 0;
   for (const [prefix, tier] of Object.entries(moduleMap)) {
-    if (pkg.startsWith(prefix)) return tier;
+    const boundary = prefix.endsWith('.') ? prefix : `${prefix}.`;
+    if (prefix.length > longest && (pkg === prefix || pkg.startsWith(boundary))) {
+      match = tier;
+      longest = prefix.length;
+    }
   }
-  return tierForModuleName(moduleName) || tierFromPackage(pkg);
+  return match || tierForModuleName(moduleName) || tierFromPackage(pkg);
 }
 
 function rootPackagePrefix(pkg) {
@@ -794,10 +800,15 @@ export function inspectJ17(ctx) {
   const prefix = rootPackagePrefix(pkg);
   if (prefix) {
     const banned = BANNED_TIERS[tier] || new Set();
-    for (const importNode of importNodes) {
-      const imported = parseImport(importNode);
-      const hit = [...banned].find((bannedTier) => imported.startsWith(`${prefix}${bannedTier}.`));
-      if (hit) ctx.issue('J17', importNode, `${tier} tier imports ${hit} package: ${imported}`);
+    for (const [index, imported] of imports.entries()) {
+      if (!imported.startsWith(prefix)) continue;
+      const rest = imported.slice(prefix.length);
+      const boundary = rest.indexOf('.');
+      if (boundary < 1) continue;
+      const targetTier = TIER_BY_TOKEN[rest.slice(0, boundary)];
+      if (banned.has(targetTier)) {
+        ctx.issue('J17', importNodes[index], `${tier} tier imports ${targetTier} package: ${imported}`);
+      }
     }
   }
 

@@ -89,9 +89,10 @@ bans additionally require the tier token in the file's own package so the root p
   names collide with other types. The corresponding `ObjectMapper` exclusions are preset.
 - `J11`: configure `EXPLICIT_UTILITY_CLASSES` for additional utility classes.
 - `J16`: the package-to-suffix map is defined in the rule implementation.
-- `J17`: tiers resolve from `MODULE_MAP` package-prefix overrides, then module and package naming
-  tokens (`foundation`/`shared`/`common`/`core`, `entity`/`model`, `db`/`persistence`/`mapper`,
-  `business`/`biz`, `bootstrap`/`app`); `business`/`bootstrap` naming wins over later tokens while
-  `foundation-*` compounds take the most specific segment. Add `MODULE_MAP` entries only for
-  non-conventional naming; files whose tier stays unresolved emit an `INCOMPLETE` notice instead of
-  silently passing.
+- For J17, use `MODULE_MAP` to override nonstandard package names. The longest prefix matching
+  the inspected file's package at a segment boundary wins. Otherwise J17 checks the module
+  name, then the package name. It recognizes `foundation`/`shared`/`common`/`core`,
+  `entity`/`model`, `db`/`persistence`/`mapper`, `business`/`biz` and `bootstrap`/`app`/`application`.
+  Within a name, bootstrap takes precedence, then business, then the last recognized token.
+  An unresolved tier yields `INCOMPLETE`. Import checks use the same aliases directly under
+  the project package. Confirm the project's dependency direction before reporting a violation.

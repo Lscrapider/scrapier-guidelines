@@ -12,7 +12,7 @@ Engineering guidelines and multi-agent planning workflows for coding agents work
 
 - A coding workflow for understanding the problem, implementing or debugging, verifying behavior, and reporting evidence.
 - Shared rules for scope, business contracts, reuse, responsibility boundaries, and refactoring.
-- Validation and exception rules based on actual callers, existing guarantees, and required business behavior.
+- Validate only necessary conditions once at platform entry. Reuse established guarantees across internal calls, storage and language boundaries. Revisit only the constraints affected by a change.
 - Scope-specific guidance for Spring Boot, Python, Android Kotlin, and Jetpack Compose work.
 - Conditional standards review and separate Git operation guidance.
 - On-demand authoring of the target `AGENTS.md`, with optional MCP, skill, plugin, and collaboration recommendations.
@@ -64,7 +64,7 @@ AGENTS.md authoring writes only the requested instruction file. It preserves pro
 ### Multi-agent execution plans
 
 - [**Write a plan**](plugins/scrapider-guidelines/skills/scrapider-write-plan/SKILL.md) with `$scrapider-write-plan`. Clear local changes use the ordinary workflow. For a durable handoff, use a single `PLAN.md` or a modular plan under `.scrapider/plan/YYYY-MM-DD-<feature-name>/` at the project root. A modular plan gives each module a stable ID and one complete Brief at `briefs/<brief-name>.md`. Confirmation freezes the plan.
-- [**Execute a plan**](plugins/scrapider-guidelines/skills/scrapider-execute-plan/SKILL.md) with `$scrapider-execute-plan` and the plan path. The caller sets concurrency and, for single plans, groups step IDs. The primary agent dispatches ready Briefs from `PLAN.md`. One subagent delivers each Brief and replies directly with its result and checks. Only after all Briefs are implemented and integrated does the primary agent use `REVIEW.md` to dispatch functional and standards reviews.
+- [**Execute or resume a confirmed plan**](plugins/scrapider-guidelines/skills/scrapider-execute-plan/SKILL.md) with `$scrapider-execute-plan` and the plan path. The caller sets concurrency and, for single plans, groups step IDs. The primary agent dispatches steps or whole Briefs from `PLAN.md`. Implementers reply directly with results and checks. After full implementation and integration, modular plans use `REVIEW.md` for both functional and standards reviews. Single plans run assigned reviews and any additional reviews triggered by the actual change.
 
 Both skills require a session where subagent delegation is available and permitted for the task. Select them only in such a session.
 

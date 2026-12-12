@@ -1,47 +1,37 @@
 # Validation and Boundaries
 
-## Use During Implementation and Review
+## Validate Once at Platform Entry
 
-Decide whether a check belongs before writing it. Implement the business operation directly using
-existing guarantees; do not start with exhaustive defenses and rely on review to remove them.
-Apply the same standard during review. These coding decisions do not require exposing internal
-reasoning, explaining every field, or producing an extra checklist for the user.
+Validate external input once, where the platform accepts it. Establish only the conditions
+required by the operation or its contract. A field's presence in JSON, a DTO or a schema is
+not by itself a reason to validate it. Count guarantees already enforced by the parser,
+framework or existing business rules. Add a check only for a concrete gap with a required
+outcome or failure consequence. Apply this equally to annotations, schemas, assertions,
+validators and handwritten branches.
 
-A check needs a current business requirement or concrete failure consequence, an actual gap in
-existing guarantees, and a reason to handle that gap here. “Just in case”, “external input”,
-“contract consistency”, “safer”, and hypothetical future callers are not sufficient on their own.
-Use the smallest existing mechanism that provides the required behavior. This applies equally to
-`if`, assertions, annotations, schemas, utility calls, validators, and wrapper functions.
+Trace the actual producers and writes. If a consumer needs a guarantee missing from the
+external input path, establish it at that entry. Once a condition holds, use the value directly
+in internal calls, storage reads and transfers between services or languages. Internal HTTP,
+MQ and process boundaries alone do not create new platform entries. Decode and map the data
+as needed without repeating the same presence, type, range or business checks.
 
-## Trace Data Origin and Validate at Entry or Modification
+For example, a browser submits configuration to a Java API. The API enforces the necessary
+constraints once, regardless of how many fields the browser sends. Java helpers use the accepted
+configuration directly. A Python worker receiving it unchanged over MQ decodes it and uses it
+without a second configuration validator. Frontend checks alone cannot establish what the API
+accepts.
 
-Before adding a check, trace where the value is generated or accepted and which writes can change
-it. Establish necessary guarantees at that entry or modification point, then trust them throughout
-unchanged internal flow.
+## When a Guarantee Changes
 
-- Internal generation, exhaustive branches, enforced types, and deserialization can establish
-  guarantees without an explicit preceding `if`. Use those values directly; do not invent ways the
-  current code cannot call itself. If internal construction or mapping breaks its own contract,
-  fix that producer rather than adding defensive checks at every consumer.
-- Once an entry point or caller establishes a condition, downstream functions consume it directly
-  while the guarantee remains intact. In particular, a helper with only that caller must not
-  repeat the same null, empty, type, or range checks for independent robustness.
-- For a field generated or validated before persistence, inspect its actual write paths. If those
-  paths preserve the guarantee, later reads, internal transfers, and updates to unrelated fields
-  use the stored value directly. Passing through more layers does not make that field missing,
-  blank, or malformed; do not revalidate it at every use.
-- On creation or modification, validate only properties the new input or transformation can
-  violate, including affected cross-field rules. Do not revalidate the whole persisted object for
-  an unrelated update. An internally generated replacement that already satisfies the required
-  contract needs no additional check.
-- A frontend convention alone does not enforce a server boundary. For an actual external entry,
-  establish only the conditions the operation needs and existing mechanisms do not already enforce.
-- A function, layer, process, or storage boundary does not automatically invalidate a guarantee.
-  Repeat a check only for a concrete new gap, such as an actual independent untrusted caller,
-  mutation that invalidates the earlier result, or a state change relevant to authorization or
-  concurrency. Address that gap rather than rechecking the entire payload.
-- Preserve atomic conditional updates, uniqueness constraints, and state-transition guards that
-  protect concurrent operations. An earlier read is not a substitute for protection at the write.
+- If another external producer can bypass the original entry, enforce the missing conditions
+  where that input enters. Keep the shared internal path free of duplicate checks.
+- On an update or transformation, handle only the conditions it can invalidate, including
+  affected cross-field rules. Reuse guarantees from internal construction, exhaustive branches
+  and enforced types. Fix a broken internal mapping at its producer.
+- Before relying on persisted data, check which writes supplied the relevant rows. If a legacy
+  writer or import bypassed a required check, address that gap at its source or in a migration.
+- Evaluate permissions and mutable state where the action depends on them. Preserve atomic
+  conditional updates, uniqueness constraints and concurrency guards at the write.
 
 ## Field Contracts Do Not Imply Exact Payloads
 
@@ -114,11 +104,10 @@ unchanged internal flow.
 
 ## Apply the Same Standard in Review
 
-Assess actual guarantees and business consequences; report a missing or redundant check only when
-the affected behavior demonstrates the gap or redundancy. Do not add checks solely for strictness or
-defensiveness. The number of checks or use of a validator does not determine quality; business
-branches for status, routing, permissions, and eligibility remain necessary when their behavior
-requires them.
+For a redundant check, identify the entry or producer that already establishes the condition
+and how it survives the transfer. For a missing check, identify the reachable path that lacks
+the guarantee and the concrete consequence. Apply the same standard to planning, implementation
+and review without requiring a field-by-field checklist.
 
 Before removing an existing check, establish what it protects. This reference does not authorize
 broad deletion of unrelated checks or silent changes to established error, retry, or protocol

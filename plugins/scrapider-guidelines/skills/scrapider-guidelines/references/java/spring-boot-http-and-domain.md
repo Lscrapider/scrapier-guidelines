@@ -22,10 +22,10 @@ debugging, and review, including examination of existing contracts without a pro
   `@NotBlank` for strings that must contain non-whitespace text, and `@NotEmpty` for required
   nonempty collections or containers. Add only constraints required by the request contract; do
   not stack equivalent annotations or add every available constraint.
-- Ensure the controller entry actually triggers validation through the project's `@Valid` or
-  `@Validated` setup, including nested validation where needed. Do not repeat accepted Param
-  constraints with service/helper `if` branches or manual validator calls downstream.
-- For updates, validate newly supplied or changed fields and affected business rules. In a partial
+- When the controller accepts external input with Bean Validation constraints, ensure the project's
+  `@Valid` or `@Validated` setup actually enforces them, including nested constraints where needed.
+  Internal endpoints, services and helpers reuse guarantees established at platform entry.
+- For updates, check only necessary constraints affected by the supplied changes. In a partial
   update, omitted fields retain their stored values; do not apply create-only requiredness to them
   or revalidate unrelated stored fields. Keep checks that need persisted state or business decisions
   at the responsible business boundary rather than replacing them with field annotations.
